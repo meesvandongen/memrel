@@ -23,6 +23,10 @@ jobs:
           node-version: '26' # ships npm >= 11.5.1, which trusted publishing needs
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Authenticate to npm
+        run: echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" >> ~/.npmrc
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
       - uses: changesets/action@v2.1.2
         with:
           version-script: pnpm version-packages
