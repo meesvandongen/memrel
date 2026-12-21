@@ -23,7 +23,7 @@ jobs:
           node-version: '26' # ships npm >= 11.5.1, which trusted publishing needs
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - uses: changesets/action@v2.1.2
+      - uses: changesets/action@v2.2.0
         with:
           version-script: pnpm version-packages
           publish-script: pnpm release
