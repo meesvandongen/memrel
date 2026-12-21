@@ -744,7 +744,7 @@ function jumpTo(info: CollectionInfo, row: Row, refName: string): void {
   if (!el) return;
   el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   el.classList.remove('flash');
-  void el.offsetWidth;
+  el.getBoundingClientRect(); // force reflow so the flash animation restarts
   el.classList.add('flash');
 }
 
